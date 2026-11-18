@@ -69,4 +69,6 @@ Development normally occurs directly on the default trunk branch, with one Conve
 
 ## Deployment
 
+Set the process environment variable `ICP_FILING` when building, for example `ICP_FILING='粤ICP备xxx号' pnpm build`. Vite embeds only this explicitly selected value into the client bundle; no `VITE_` prefix or runtime server configuration is needed. An unset or empty value omits the entire footer. Otherwise the page shows `© 2026 Perqin | <ICP_FILING>` centered below the editor, with the filing text linking to `http://beian.miit.gov.cn/`. The footer participates in layout rather than covering the workspace; desktop editor height shrinks to reserve its space, while stacked mobile content scrolls above it. Changing the value requires rebuilding.
+
 `.github/workflows/pages.yml` deploys on pushes to `master` or manual dispatch. It installs Node.js 24 and the pnpm version declared in `package.json`, performs a frozen dependency install, runs lint and unit tests, and builds the application. The Vite base path comes from GitHub Pages metadata at build time, supporting repository subpaths without changing local development configuration. Only `dist/` is uploaded and deployed; repository sources and local files are not published as a directory listing.

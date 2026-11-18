@@ -89,7 +89,7 @@ export default function EditorShell() {
   return (
     <Box component="main" sx={{
       display: 'grid', gridTemplateColumns: { xs: 'minmax(0, 1fr)', md: 'minmax(0, 1fr) 467px' },
-      gap: 3, p: { xs: 2, md: 3 }, height: { md: '100dvh' }, minHeight: '100dvh',
+      gap: 3, p: { xs: 2, md: 3 }, height: { md: '100%' }, minHeight: 0,
     }}>
       <CanvasPreview resources={imageResources} alignmentEnabled={alignmentEnabled} />
       <ImageDropOverlay onFiles={importFiles} />
