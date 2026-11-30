@@ -1,6 +1,8 @@
 import { test, expect } from '@playwright/test'
 
 const filing = process.env.ICP_FILING ?? ''
+const mpsFiling = process.env.MPS_FILING ?? ''
+const mpsUrl = process.env.MPS_FILING_URL ?? ''
 
 for (const width of [1280, 375]) test(`build-time filing footer reserves layout space at ${width}px`, async ({ page }) => {
   await page.setViewportSize({ width, height: 900 })
@@ -11,9 +13,18 @@ for (const width of [1280, 375]) test(`build-time filing footer reserves layout 
     if (width === 1280) expect((await page.locator('main').boundingBox())!.height).toBe(900)
     return
   }
-  await expect(footer).toHaveText(`© 2026 Perqin | ${filing}`)
-  await expect(footer.getByRole('link')).toHaveText(filing)
-  await expect(footer.getByRole('link')).toHaveAttribute('href', 'http://beian.miit.gov.cn/')
+  const showMps = Boolean(mpsFiling && mpsUrl)
+  await expect(footer).toHaveText(`© 2026 Perqin | ${filing}${showMps ? ` | ${mpsFiling}` : ''}`)
+  const links = footer.getByRole('link')
+  await expect(links).toHaveCount(showMps ? 2 : 1)
+  await expect(links.nth(0)).toHaveText(filing)
+  await expect(links.nth(0)).toHaveAttribute('href', 'http://beian.miit.gov.cn/')
+  if (showMps) {
+    await expect(links.nth(1)).toHaveText(mpsFiling)
+    await expect(links.nth(1)).toHaveAttribute('href', mpsUrl)
+    await expect(links.nth(1)).toHaveAttribute('rel', 'noreferrer')
+    await expect(links.nth(1)).toHaveAttribute('target', '_blank')
+  }
   await footer.scrollIntoViewIfNeeded()
   const bounds = (await footer.boundingBox())!
   const main = (await page.locator('main').boundingBox())!
