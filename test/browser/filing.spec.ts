@@ -24,6 +24,19 @@ for (const width of [1280, 375]) test(`build-time filing footer reserves layout 
     await expect(links.nth(1)).toHaveAttribute('href', mpsUrl)
     await expect(links.nth(1)).toHaveAttribute('rel', 'noreferrer')
     await expect(links.nth(1)).toHaveAttribute('target', '_blank')
+    const icon = links.nth(1).locator('img')
+    await expect(icon).toHaveAttribute('src', /\/mps-icon\.png$/)
+    await expect(icon).toHaveAttribute('alt', '')
+    await expect.poll(() => icon.evaluate(image => (image as HTMLImageElement).naturalWidth)).toBe(36)
+    const size = await icon.evaluate(image => ({
+      width: image.getBoundingClientRect().width,
+      height: image.getBoundingClientRect().height,
+      fontSize: parseFloat(getComputedStyle(image.parentElement!).fontSize),
+      first: image.parentElement!.firstElementChild === image,
+    }))
+    expect(size.first).toBe(true)
+    expect(size.width).toBe(size.fontSize)
+    expect(size.height).toBe(size.fontSize)
   }
   await footer.scrollIntoViewIfNeeded()
   const bounds = (await footer.boundingBox())!

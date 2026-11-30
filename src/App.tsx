@@ -12,7 +12,7 @@ function App() {
     <EditorShell />
     {icpFiling && <Typography component="footer" variant="caption" color="text.secondary" sx={{ textAlign: 'center', px: 2, py: 1, overflowWrap: 'anywhere' }}>
       © 2026 Perqin | <Link href="http://beian.miit.gov.cn/" color="inherit">{icpFiling}</Link>
-      {mpsFiling && mpsFilingUrl && <> | <Link href={mpsFilingUrl} rel="noreferrer" target="_blank" color="inherit">{mpsFiling}</Link></>}
+      {mpsFiling && mpsFilingUrl && <> | <Link href={mpsFilingUrl} rel="noreferrer" target="_blank" color="inherit"><Box component="img" src={`${import.meta.env.BASE_URL}mps-icon.png`} alt="" sx={{ width: '1em', height: '1em', objectFit: 'contain', verticalAlign: 'text-bottom', mr: '0.25em' }} />{mpsFiling}</Link></>}
     </Typography>}
   </Box>
 }
